@@ -1,0 +1,14 @@
+# IMPORTANT: config.js contains your Gemini API key
+# This file must NEVER be pushed to GitHub
+js/config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log
+
+# Netlify
+.netlify/

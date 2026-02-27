@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JBILMO BHARAT TENDER – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --saffron-light: #FF9A3C;
+      --green: #138808;
+      --navy: #000080;
+      --navy-light: #0a0a5c;
+      --white: #FFFFFF;
+      --cream: #FFF9F0;
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1a1a2e;
+      --muted: #6B7280;
+      --open: #138808;
+      --open-bg: #E8F5E9;
+      --closed: #CC0000;
+      --closed-bg: #FFEBEE;
+      --awarded: #000080;
+      --awarded-bg: #E8EAF6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,128,0.3);
+    }
+
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, white 33.33% 66.66%, var(--green) 66.66%);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-emblem {
+      width: 44px;
+      height: 44px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .logo-text .main {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .logo-text .sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.6);
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-dot {
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .btn-logout {
+      padding: 6px 16px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .stat-item {
+      padding: 14px 28px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .stat-item:first-child { padding-left: 0; }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .stat-dot {
+      width: 12px; height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* CONTROLS */
+    .controls {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .filter-btn.open.active { background: var(--open); border-color: var(--open); }
+    .filter-btn.closed.active { background: var(--closed); border-color: var(--closed); }
+    .filter-btn.awarded.active { background: var(--awarded); border-color: var(--awarded); }
+
+    .search-box {
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      width: 240px;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus { border-color: var(--saffron); }
+
+    .btn-refresh {
+      padding: 8px 20px;
+      background: var(--saffron);
+      color: white;
+      border: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-refresh:hover { background: #e05d00; }
+    .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .refresh-icon { transition: transform 0.5s; }
+    .btn-refresh.loading .refresh-icon { animation: spin 1s linear infinite; }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .last-sync {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+    }
+
+    /* SOURCE SECTIONS */
+    .source-section {
+      margin-bottom: 28px;
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--saffron);
+      overflow: hidden;
+    }
+
+    .source-header {
+      padding: 14px 20px;
+      background: linear-gradient(to right, rgba(255,107,0,0.04), transparent);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .source-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-name a {
+      font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--saffron);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .source-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TABLE */
+    .tender-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .tender-table th {
+      padding: 10px 14px;
+      background: #F8FAFC;
+      text-align: left;
+      font-size: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .tender-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #F0F4F8;
+      vertical-align: top;
+    }
+
+    .tender-table tr:last-child td { border-bottom: none; }
+
+    .tender-table tr:hover td { background: rgba(255,107,0,0.02); }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'IBM Plex Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .status-badge.open { background: var(--open-bg); color: var(--open); }
+    .status-badge.closed { background: var(--closed-bg); color: var(--closed); }
+    .status-badge.awarded { background: var(--awarded-bg); color: var(--awarded); }
+
+    .tender-id {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--saffron);
+    }
+
+    .tender-title {
+      font-weight: 600;
+      color: var(--text);
+      max-width: 280px;
+      line-height: 1.4;
+    }
+
+    .tender-org {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .value-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .date-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .date-close {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .winner-info {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .winner-name { font-weight: 600; color: var(--navy); }
+    .winner-contact { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+
+    .source-link {
+      color: var(--saffron);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    /* LOADING & ERROR */
+    .loading-overlay {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--saffron);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    .loading-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .error-box {
+      padding: 20px;
+      background: rgba(204,0,0,0.04);
+      border: 1px solid rgba(204,0,0,0.15);
+      color: #cc0000;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    .no-data {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* NOTICE BANNER */
+    .notice-banner {
+      background: rgba(255,107,0,0.06);
+      border: 1px solid rgba(255,107,0,0.2);
+      border-left: 3px solid var(--saffron);
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .notice-icon { font-size: 18px; flex-shrink: 0; }
+    .notice-text { line-height: 1.5; color: var(--text); }
+    .notice-text strong { color: var(--saffron); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header-inner { padding: 0 16px; }
+      .controls { padding: 14px 16px; }
+      .content { padding: 0 16px 32px; }
+      .tender-table { font-size: 12px; }
+      .tender-table th, .tender-table td { padding: 8px 10px; }
+      .tender-title { max-width: 160px; }
+      .stat-item { padding: 12px 16px; }
+      .search-box { width: 180px; }
+    }
+
+    /* NEXT REFRESH COUNTDOWN */
+    .countdown-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="tricolor-bar"></div>
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-emblem">☸</div>
+        <div class="logo-text">
+          <div class="main">JBILMO BHARAT TENDER</div>
+          <div class="sub">Public Sector Procurement Intelligence Portal</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-badge">
+          <div class="user-dot"></div>
+          <span id="userName">Anshuman</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div>
+          <div class="stat-value" id="totalCount">—</div>
+          <div class="stat-label">Total Tenders</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-dot" style="background:var(--open)"></div>
+        <div>
+          <div class="stat-value" id="openCount" style="color:var(--open)">—</div>
+          <div class="stat-label">Open</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-dot" style="background:var(--closed)"></div>
+        <div>
+          <div class="stat-value" id="closedCount" style="color:var(--closed)">—</div>
+          <div class="stat-label">Closed</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-dot" style="background:var(--awarded)"></div>
+        <div>
+          <div class="stat-value" id="awardedCount" style="color:var(--awarded)">—</div>
+          <div class="stat-label">Awarded</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-value" id="sourceCount" style="color:var(--saffron)">—</div>
+          <div class="stat-label">PSU Sources</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="controls-left">
+      <button class="filter-btn active" onclick="setFilter('all', this)">ALL</button>
+      <button class="filter-btn open" onclick="setFilter('open', this)">🟢 OPEN</button>
+      <button class="filter-btn closed" onclick="setFilter('closed', this)">🔴 CLOSED</button>
+      <button class="filter-btn awarded" onclick="setFilter('awarded', this)">🔵 AWARDED</button>
+      <input class="search-box" type="text" id="searchBox" placeholder="🔍 Search tenders..." oninput="applySearch()">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="countdown-badge" id="countdownBadge">Next sync: —</div>
+      <div class="last-sync" id="lastSync"></div>
+      <button class="btn-refresh" id="refreshBtn" onclick="fetchAllTenders()">
+        <span class="refresh-icon">⟳</span> SYNC TENDERS
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="notice-banner">
+      <span class="notice-icon">ℹ️</span>
+      <div class="notice-text">
+        <strong>Data Source:</strong> This platform fetches live tender data from official Indian PSU portals via Netlify Serverless Functions. Data is parsed from publicly accessible government pages. Auto-refresh every <strong>6 hours</strong>. For direct access, click source links on each tender.
+      </div>
+    </div>
+
+    <div id="dashboardContent">
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Connecting to PSU portals...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    JBILMO BHARAT TENDER v1.0 · Data sourced from official Indian PSU portals · Not affiliated with Government of India
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JBILMO BHARAT TENDER – Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=IBM+Plex+Mono:wght@400;600&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --saffron-light: #FF9A3C;
+      --green: #138808;
+      --navy: #000080;
+      --white: #FFFFFF;
+      --cream: #FFF9F0;
+      --border: rgba(255,107,0,0.25);
+      --text: #1a1a2e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Tricolor background strips */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, var(--white) 33.33% 66.66%, var(--green) 66.66%);
+      z-index: 100;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, var(--white) 33.33% 66.66%, var(--green) 66.66%);
+      z-index: 100;
+    }
+
+    /* Geometric background */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,107,0,0.04) 60px, rgba(255,107,0,0.04) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(19,136,8,0.04) 60px, rgba(19,136,8,0.04) 61px);
+      pointer-events: none;
+    }
+
+    /* Ashoka Chakra watermark */
+    .chakra-bg {
+      position: fixed;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      opacity: 0.04;
+      font-size: 500px;
+      line-height: 1;
+      color: var(--navy);
+      font-family: 'Tiro Devanagari Hindi', serif;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .login-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--saffron);
+      padding: 48px 44px;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.04),
+        0 20px 60px rgba(255,107,0,0.08),
+        0 0 0 1px rgba(255,107,0,0.05);
+      animation: slideUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Side accent */
+    .login-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--saffron), var(--green));
+    }
+
+    .logo-area {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .logo-emblem {
+      width: 56px;
+      height: 56px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      position: relative;
+      box-shadow: 0 0 0 3px var(--saffron), 0 0 0 6px rgba(255,107,0,0.15);
+    }
+
+    .logo-emblem svg { width: 32px; height: 32px; }
+
+    .logo-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--saffron);
+      text-transform: uppercase;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .logo-main {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 24px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e8e8e8;
+      background: #fafafa;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: var(--saffron);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: var(--saffron);
+      transition: width 0.3s;
+      z-index: 0;
+    }
+
+    .btn-login:hover::before { width: 100%; }
+    .btn-login span { position: relative; z-index: 1; }
+
+    .btn-login:active { transform: scale(0.99); }
+
+    .error-msg {
+      background: rgba(255, 0, 0, 0.06);
+      border: 1px solid rgba(255,0,0,0.2);
+      color: #cc0000;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 1px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .tricolor-strip {
+      height: 3px;
+      background: linear-gradient(to right, var(--saffron) 33.33%, white 33.33% 66.66%, var(--green) 66.66%);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="chakra-bg">☸</div>
+
+  <div class="login-card">
+    <div class="logo-area">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="12" stroke="#FF6B00" stroke-width="2"/>
+          <circle cx="16" cy="16" r="4" fill="#FF6B00"/>
+          <!-- Spokes like Ashoka Chakra simplified -->
+          <line x1="16" y1="4" x2="16" y2="12" stroke="white" stroke-width="1.5"/>
+          <line x1="16" y1="20" x2="16" y2="28" stroke="white" stroke-width="1.5"/>
+          <line x1="4" y1="16" x2="12" y2="16" stroke="white" stroke-width="1.5"/>
+          <line x1="20" y1="16" x2="28" y2="16" stroke="white" stroke-width="1.5"/>
+          <line x1="7.5" y1="7.5" x2="12.8" y2="12.8" stroke="white" stroke-width="1.5"/>
+          <line x1="19.2" y1="19.2" x2="24.5" y2="24.5" stroke="white" stroke-width="1.5"/>
+          <line x1="24.5" y1="7.5" x2="19.2" y2="12.8" stroke="white" stroke-width="1.5"/>
+          <line x1="12.8" y1="19.2" x2="7.5" y2="24.5" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="logo-title">Govt. of India Initiative</div>
+      <div class="logo-main">JBILMO BHARAT<br>TENDER</div>
+      <div class="logo-sub">Public Sector Procurement Portal</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username" autocomplete="off">
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password" autocomplete="off">
+
+      <button class="btn-login" onclick="doLogin()">
+        <span>🔐 &nbsp; Secure Login</span>
+      </button>
+
+      <div class="error-msg" id="errorMsg">⚠ Invalid credentials. Please try again.</div>
+    </div>
+
+    <div class="footer-note">
+      Authorized Access Only · JBILMO BHARAT TENDER v1.0
+    </div>
+    <div class="tricolor-strip"></div>
+  </div>
+
+  <script>
+    // Check if already logged in
+    if (sessionStorage.getItem('jbt_auth') === 'true') {
+      window.location.href = 'dashboard.html';
+    }
+
+    function doLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const err = document.getElementById('errorMsg');
+
+      if (u === 'Anshuman' && p === 'jbil@1234') {
+        sessionStorage.setItem('jbt_auth', 'true');
+        sessionStorage.setItem('jbt_user', u);
+        window.location.href = 'dashboard.html';
+      } else {
+        err.style.display = 'block';
+        document.getElementById('password').value = '';
+        setTimeout(() => { err.style.display = 'none'; }, 4000);
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+  </script>
+</body>
+</html>
